@@ -10,50 +10,50 @@ USE business_sales_analysis;
 -- 1. CUSTOMERS TABLE
 
 CREATE TABLE IF NOT EXISTS customers (
-    customer_id INT PRIMARY KEY,
-    customer_name VARCHAR(100) NOT NULL,
-    email VARCHAR(100),
-    city VARCHAR(50),
-    state VARCHAR(50),
-    registration_date DATE
+    Customer_id INT PRIMARY KEY,
+    Customer_name VARCHAR(100) NOT NULL,
+    Email VARCHAR(100),
+    City VARCHAR(50),
+    State VARCHAR(50),
+    Registration_date DATE
 );
 
 
 -- 2. PRODUCTS TABLE
 
 CREATE TABLE IF NOT EXISTS products (
-    product_id INT PRIMARY KEY,
-    product_name VARCHAR(100) NOT NULL,
-    category VARCHAR(50),
-    price DECIMAL(10,2),
-    stock_quantity INT
+    Product_id INT PRIMARY KEY,
+    Product_name VARCHAR(100) NOT NULL,
+    Category VARCHAR(50),
+    Price DECIMAL(10,2),
+    Stock_quantity INT
 );
 
 
 -- 3. ORDERS TABLE
 
 CREATE TABLE IF NOT EXISTS orders (
-    order_id INT PRIMARY KEY,
-    customer_id INT,
-    order_date DATE,
-    order_status VARCHAR(30),
-    FOREIGN KEY (customer_id)
-        REFERENCES customers(customer_id)
+    Order_id INT PRIMARY KEY,
+    Customer_id INT,
+    Order_date DATE,
+    Order_status VARCHAR(30),
+    FOREIGN KEY (Customer_id)
+        REFERENCES customers(Customer_id)
 );
 
 
 -- 4. ORDER ITEMS TABLE
 
 CREATE TABLE IF NOT EXISTS order_items (
-    order_item_id INT PRIMARY KEY,
-    order_id INT,
-    product_id INT,
-    quantity INT,
-    unit_price DECIMAL(10,2),
-    FOREIGN KEY (order_id)
-        REFERENCES orders(order_id),
-    FOREIGN KEY (product_id)
-        REFERENCES products(product_id)
+    Order_item_id INT PRIMARY KEY,
+    Order_id INT,
+    Product_id INT,
+    Quantity INT,
+    Unit_price DECIMAL(10,2),
+    FOREIGN KEY (Order_id)
+        REFERENCES orders(Order_id),
+    FOREIGN KEY (Product_id)
+        REFERENCES products(Product_id)
 );
 
 
